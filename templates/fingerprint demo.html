@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <h1>Fingerprinting demo</h1>
+    <p>Why you should disble javascript.</p>
+    <h2>Basic information:</h2>
+    <table style="border:1px solid black;">
+        <tr>
+            <th>Ip address:</th>
+            <td id="ip">{{ip_address}}</td>
+        </tr>
+        <tr>
+            <th>User agent:</th>
+            <td id="user agent">{{user_agent}}</td>
+        </tr>
+    </table>
+    <h2>Browser plugin information:</h2>
+    <table style="border:1px solid black;" id="plugins">
+        <tr>
+            <th>Plugins:</th>
+            <td id="total plugins"></td>
+        </tr>
+    </table>
+    <h2>Location information: </h2>
+    <table style="border:1px solid black;">
+        <tr>
+            <th>Timezone: </th>
+            <td id="timezone"></td>
+        </tr>
+    </table>
+    <h2>Screen information</h2>
+    <table style="border:1px solid black;">
+        <tr>
+            <th>Screen size: </th>
+            <td id="screen size"></td>
+        </tr>
+        <tr>
+            <th>Color depth: </th>
+            <td id="color depth"></td>
+        </tr>
+    </table>
+    <script>
+        // Get basic information
+        document.getElementById("user agent").innerHTML = navigator.userAgent;
+        fetch("https://api.ipify.org/").then(x => x.text()).then(data => document.getElementById("ip").innerHTML = data);
+
+        //browser plugin details
+        total_plugins = navigator.plugins.length;
+        plugins = navigator.plugins
+        document.getElementById("total plugins").innerHTML = total_plugins;
+        plugin_table = document.getElementById("plugins");
+        for (i = 0; i < total_plugins; i++) {
+            cell = document.createElement("tr");
+            plugin_name = document.createElement("td");
+            plugin_desc = document.createElement("td");
+
+            title = document.createElement("th");
+            desc = document.createElement("th");
+            title.innerHTML = "Plugin name: ";
+            desc.innerHTML = "Description: "
+
+            plugin_name.innerHTML = plugins[i].name;
+            plugin_desc.innerHTML = plugins[i].description;
+            cell.appendChild(title);
+            cell.appendChild(plugin_name);
+            cell.appendChild(desc);
+            cell.appendChild(plugin_desc);
+            plugin_table.appendChild(cell);
+        }
+        
+        // timezone
+        var timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        document.getElementById("timezone").innerHTML = timezone;
+
+        // screen information
+        document.getElementById("color depth").innerHTML = screen.colorDepth;
+        document.getElementById("screen size").innerHTML = (String(window.screen.width) + " " + String(window.screen.height));
+
+
+    </script>
+</body>
+</html>
